@@ -1,0 +1,19 @@
+cmake_minimum_required(VERSION 3.20)
+project(my_project VERSION 0.1.0 LANGUAGES CXX)
+
+add_library(my_project
+  src/main.cpp
+)
+
+target_compile_features(my_project PUBLIC cxx_std_23)
+target_include_directories(my_project
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+
+add_executable(my_project_cli src/main.cpp)
+target_link_libraries(my_project_cli PRIVATE my_project)
+
+enable_testing()
+add_subdirectory(tests)

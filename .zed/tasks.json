@@ -1,0 +1,16 @@
+[
+  {
+    "label": "CMake: Configure (Debug)",
+    "command": "cmake",
+    "args": ["-B", "build", "-DCMAKE_BUILD_TYPE=Debug"]
+  },
+  {
+    "label": "CMake: Build",
+    "command": "cmake",
+    "args": ["--build", "build", "--config", "Debug"]
+  },
+  {
+    "label": "CMake: Run",
+    "command": ".\\build\\Debug\\my_project_cli.exe"
+  }
+]

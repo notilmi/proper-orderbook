@@ -1,0 +1,5 @@
+CompileFlags:
+  Add:
+    - -IC:/vcpkg/installed/x64-windows/include
+    - -D_WIN32_WINNT=0x0A00
+    - -std=c++23
