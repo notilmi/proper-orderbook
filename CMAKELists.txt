@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(my_project VERSION 0.1.0 LANGUAGES CXX)
 
 add_library(my_project
-  src/main.cpp
+  src/orderbook/orderbook.cpp
 )
 
 target_compile_features(my_project PUBLIC cxx_std_23)

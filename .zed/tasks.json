@@ -2,15 +2,15 @@
   {
     "label": "CMake: Configure (Debug)",
     "command": "cmake",
-    "args": ["-B", "build", "-DCMAKE_BUILD_TYPE=Debug"]
+    "args": ["-G", "Ninja", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"]
   },
   {
     "label": "CMake: Build",
     "command": "cmake",
-    "args": ["--build", "build", "--config", "Debug"]
+    "args": ["--build", "build"]
   },
   {
     "label": "CMake: Run",
-    "command": ".\\build\\Debug\\my_project_cli.exe"
+    "command": ".\\build\\my_project_cli.exe"
   }
 ]
