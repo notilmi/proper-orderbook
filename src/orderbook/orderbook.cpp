@@ -1,20 +1,22 @@
 #include "orderbook/orderbook.hpp"
 
+#include <algorithm>
 #include <iso646.h>
 
 namespace ilmi::orderbook {
     auto Orderbook::add_order(const Order &incoming) -> void {
-        switch (incoming.side) {
+        Order order = incoming;
+        switch (order.side) {
             case Side::Buy:
-                this->match(this->bids_, this->asks_, incoming);
-                if (incoming.quantity > 0 && incoming.type == OrderType::Limit) {
-                    this->rest_order(this->bids_, incoming);
+                this->match(this->asks_, this->bids_, order);
+                if (order.quantity > 0 && order.type == OrderType::Limit) {
+                    this->rest_order(this->bids_, order);
                 }
                 break;
             case Side::Sell:
-                this->match(this->asks_, this->bids_, incoming);
-                if (incoming.quantity > 0 && incoming.type == OrderType::Limit) {
-                    this->rest_order(this->asks_, incoming);
+                this->match(this->bids_, this->asks_, order);
+                if (order.quantity > 0 && order.type == OrderType::Limit) {
+                    this->rest_order(this->asks_, order);
                 }
                 break;
         }
@@ -38,7 +40,6 @@ namespace ilmi::orderbook {
         //
         // After the outer loop if remaining_qty > 0, rest the remainder (remaining_qty) in the book
 
-        auto remaining_qty = incoming.quantity;
         auto crosses = [&](Price best_price) -> bool {
             if (incoming.type == OrderType::Market) {
                 return true;
@@ -48,14 +49,14 @@ namespace ilmi::orderbook {
                        : (best_price >= incoming.price);
         };
 
-        while (remaining_qty > 0 && !counter_book.empty()) {
+        while (incoming.quantity > 0 && !counter_book.empty()) {
             auto level_it = counter_book.begin();
             if (!crosses(level_it->first)) {
                 break; // No match
             }
 
             PriceLevel &level = level_it->second;
-            while (incoming.quantity > 0 && !counter_book.empty()) {
+            while (incoming.quantity > 0 && !level.orders.empty()) {
                 auto &resting = level.orders.front();
                 auto fill_qty = std::min(incoming.quantity, resting.quantity);
 
